@@ -11,7 +11,7 @@ tags: default
 
 ## 拉起一个贻鉴，要拉起多少个服务？
 
-以前我自己部署 SaaS，要拉起 YiJian、Octopus、Squid、Cuttlefish、PostgreSQL、Sepiida-Server 等 **7 个服务**。自托管用户省去了一部分，仍然要拉起 YiJian、Octopus、PostgreSQL 和 Sepiida-Server 这 **4 个服务**。
+以前我自己部署 SaaS，要拉起 YiJian、Octopus、Squid、Cuttlefish、PostgreSQL、Sepiida-Server、Nginx 等 **7 个服务**。自托管用户省去了一部分，仍然要拉起 YiJian、Octopus、PostgreSQL 和 Sepiida-Server 这 **4 个服务**。
 
 这次调整完，两边的部署清单都短了。
 

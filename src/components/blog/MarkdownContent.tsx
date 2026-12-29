@@ -3,6 +3,100 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useTheme } from 'next-themes'
 
+const LIGHT_THEME_VARIABLES = {
+  darkMode: false,
+  background: '#f9fafb',
+  fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+  fontSize: '14px',
+  primaryColor: '#eff6ff',
+  primaryTextColor: '#111827',
+  primaryBorderColor: '#60a5fa',
+  secondaryColor: '#f3f4f6',
+  secondaryTextColor: '#1f2937',
+  secondaryBorderColor: '#9ca3af',
+  tertiaryColor: '#ffffff',
+  tertiaryTextColor: '#1f2937',
+  tertiaryBorderColor: '#cbd5e1',
+  lineColor: '#475569',
+  textColor: '#111827',
+  mainBkg: '#eff6ff',
+  nodeBorder: '#60a5fa',
+  edgeLabelBackground: '#f9fafb',
+  clusterBkg: '#f3f4f6',
+  clusterBorder: '#cbd5e1',
+  titleColor: '#111827',
+  noteBkgColor: '#fef9c3',
+  noteTextColor: '#1f2937',
+  noteBorderColor: '#eab308',
+  actorBkg: '#eff6ff',
+  actorBorder: '#60a5fa',
+  actorTextColor: '#111827',
+  signalColor: '#475569',
+  signalTextColor: '#111827',
+  xyChart: {
+    backgroundColor: '#f9fafb',
+    titleColor: '#111827',
+    dataLabelColor: '#111827',
+    legendTextColor: '#374151',
+    xAxisTitleColor: '#374151',
+    xAxisLabelColor: '#374151',
+    xAxisTickColor: '#6b7280',
+    xAxisLineColor: '#6b7280',
+    yAxisTitleColor: '#374151',
+    yAxisLabelColor: '#374151',
+    yAxisTickColor: '#6b7280',
+    yAxisLineColor: '#6b7280',
+    plotColorPalette: '#3b82f6,#10b981,#f59e0b,#ef4444,#8b5cf6,#06b6d4',
+  },
+}
+
+const DARK_THEME_VARIABLES = {
+  darkMode: true,
+  background: '#1f2937',
+  fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+  fontSize: '14px',
+  primaryColor: '#1e3a5f',
+  primaryTextColor: '#f3f4f6',
+  primaryBorderColor: '#60a5fa',
+  secondaryColor: '#374151',
+  secondaryTextColor: '#f3f4f6',
+  secondaryBorderColor: '#6b7280',
+  tertiaryColor: '#111827',
+  tertiaryTextColor: '#e5e7eb',
+  tertiaryBorderColor: '#4b5563',
+  lineColor: '#94a3b8',
+  textColor: '#f3f4f6',
+  mainBkg: '#1e3a5f',
+  nodeBorder: '#60a5fa',
+  edgeLabelBackground: '#1f2937',
+  clusterBkg: '#111827',
+  clusterBorder: '#4b5563',
+  titleColor: '#f3f4f6',
+  noteBkgColor: '#422006',
+  noteTextColor: '#fef3c7',
+  noteBorderColor: '#d97706',
+  actorBkg: '#1e3a5f',
+  actorBorder: '#60a5fa',
+  actorTextColor: '#f3f4f6',
+  signalColor: '#94a3b8',
+  signalTextColor: '#f3f4f6',
+  xyChart: {
+    backgroundColor: '#1f2937',
+    titleColor: '#f3f4f6',
+    dataLabelColor: '#f3f4f6',
+    legendTextColor: '#d1d5db',
+    xAxisTitleColor: '#d1d5db',
+    xAxisLabelColor: '#d1d5db',
+    xAxisTickColor: '#9ca3af',
+    xAxisLineColor: '#9ca3af',
+    yAxisTitleColor: '#d1d5db',
+    yAxisLabelColor: '#d1d5db',
+    yAxisTickColor: '#9ca3af',
+    yAxisLineColor: '#9ca3af',
+    plotColorPalette: '#60a5fa,#34d399,#fbbf24,#f87171,#a78bfa,#22d3ee',
+  },
+}
+
 function escapeHtml(s: string) {
   return s
     .replace(/&/g, '&amp;')
@@ -40,8 +134,13 @@ export default function MarkdownContent({
       if (blocks.length === 0) return
 
       const mermaid = (await import('mermaid')).default
-      const theme = resolvedTheme === 'dark' ? 'dark' : 'default'
-      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme })
+      const isDark = resolvedTheme === 'dark'
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        themeVariables: isDark ? DARK_THEME_VARIABLES : LIGHT_THEME_VARIABLES,
+      })
 
       const seq = ++renderSeqRef.current
       for (const el of blocks) {

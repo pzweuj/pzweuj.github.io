@@ -147,8 +147,14 @@ pre[class*="language-"] {
 
 /* Mermaid 图表容器 */
 .mermaid {
-  @apply my-6 rounded-lg overflow-x-auto;
-  background: var(--tw-prose-pre-bg);
+  @apply my-6 p-4 rounded-lg overflow-x-auto;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .mermaid {
+  background-color: #1f2937;
+  border-color: #374151;
 }
 
 .mermaid svg {
@@ -156,6 +162,26 @@ pre[class*="language-"] {
   margin: 0 auto;
   max-width: 100%;
   height: auto;
+}
+
+.mermaid .nodeLabel p,
+.mermaid .edgeLabel p {
+  margin: 0;
+}
+
+/* 覆盖 @tailwindcss/typography 在暗色模式下对 Mermaid 标签文字的干扰 */
+.dark .prose .mermaid .nodeLabel,
+.dark .prose .mermaid .nodeLabel p,
+.dark .prose .mermaid .edgeLabel,
+.dark .prose .mermaid .edgeLabel p {
+  color: #f3f4f6;
+}
+
+.prose .mermaid .nodeLabel,
+.prose .mermaid .nodeLabel p,
+.prose .mermaid .edgeLabel,
+.prose .mermaid .edgeLabel p {
+  color: #111827;
 }
 
 /* 代码块标题 */
